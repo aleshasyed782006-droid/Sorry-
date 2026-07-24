@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Janam 🤍</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Reset & Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom, #02040d, #07172d, #02040d);
+      color: white;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    
+    /* Background Effects */
+    .stars {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      left: 0;
+      top: 0;
+      background-image: radial-gradient(white 1px, transparent 1px);
+      background-size: 45px 45px;
+      opacity: 0.35;
+      animation: stars 120s linear infinite;
+      z-index: -2;
+    }
+    
+    @keyframes stars {
+      from {
+        transform: translateY(0);
+      }
+      to {
+        transform: translateY(-700px);
+      }
+    }
+    
+    .moon {
+      position: fixed;
+      right: 80px;
+      top: 60px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #fffde7;
+      box-shadow: 0 0 20px white, 0 0 60px white;
+      z-index: -1;
+    }
+    
+    /* Section Layout */
+    section {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 50px 20px;
+      text-align: center;
+    }
+    
+    /* Card Styles */
+    .card {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      padding: 40px;
+      border-radius: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      max-width: 850px;
+      animation: fade 1.5s ease-out;
+    }
+    
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Typography */
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 58px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+    
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      margin-top: 35px;
+    }
+    
+    p {
+      line-height: 2;
+      font-size: 18px;
+      word-spacing: 0.1em;
+    }
+    
+    .intro-spacing {
+      margin-top: 20px;
+    }
+    
+    .memory-intro {
+      margin-bottom: 30px;
+    }
+    
+    /* Buttons */
+    button {
+      margin-top: 35px;
+      padding: 15px 45px;
+      border: none;
+      border-radius: 40px;
+      background: white;
+      color: #02040d;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 500;
+      transition: all 0.4s ease;
+    }
+    
+    button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.8);
+    }
+    
+    button:active {
+      transform: scale(0.98);
+    }
+    
+    /* Visibility */
+    .hidden {
+      display: none !important;
+    }
+    
+    /* Gallery Styles */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 35px;
+    }
+    
+    .gallery img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 18px;
+      transition: transform 0.4s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+    
+    .caption {
+      margin-top: 8px;
+      font-size: 15px;
+      opacity: 0.8;
+    }
+    
+    /* Memory List */
+    .memory-list {
+      text-align: left;
+      line-height: 2;
+      font-size: 18px;
+      max-width: 700px;
+      margin: auto;
+    }
+    
+    .memory-list p {
+      margin-bottom: 15px;
+    }
+    
+    /* Footer */
+    footer {
+      padding: 30px;
+      opacity: 0.6;
+      font-size: 14px;
+    }
+    
+    /* Audio */
+    audio {
+      display: none;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      section {
+        padding: 30px 15px;
+      }
+      
+      .card {
+        padding: 30px 20px;
+        border-radius: 15px;
+      }
+      
+      h1 {
+        font-size: 36px;
+      }
+      
+      h2 {
+        font-size: 24px;
+      }
+      
+      p {
+        font-size: 16px;
+        line-height: 1.8;
+      }
+      
+      button {
+        padding: 12px 35px;
+        font-size: 14px;
+      }
+      
+      .moon {
+        right: 20px;
+        top: 20px;
+        width: 80px;
+        height: 80px;
+      }
+      
+      .memory-list {
+        font-size: 16px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 28px;
+      }
+      
+      p {
+        font-size: 15px;
+        line-height: 1.6;
+      }
+      
+      .card {
+        padding: 20px 15px;
+      }
+      
+      button {
+        padding: 10px 30px;
+        font-size: 13px;
+      }
+    }
+  </style>
+  
+</head>
+
+<body>
+  
+  <div class="stars"></div>
+  <div class="moon"></div>
+  
+  <audio autoplay loop>
+    <source src="piano.mp3" type="audio/mpeg">
+  </audio>
+  
+  <!-- Section 1: Intro -->
+  <section id="one">
+    <div class="card">
+      <h1>For Taqwa...</h1>
+      <p>My Janam 🤍</p>
+      <p class="intro-spacing">Some people become home without ever realizing it.</p>
+      <button onclick="nextPage('one', 'two')">Open My Heart</button>
+    </div>
+  </section>
+  
+  <!-- Section 2: Apology -->
+  <section id="two" class="hidden">
+    <div class="card">
+      <h1>Dear Janam,</h1>
+      <p>
+        I know I messed things up, and I'm truly sorry.<br><br>
+        I know I hurt you, and I know I made you cry.<br><br>
+        Looking back, I wish I had been there when you needed me the most.<br><br>
+        My intentions were never to hurt you.<br><br>
+        I let my anger, jealousy, and fear take over.
+        You became someone so important to me that I became scared of losing you.
+        Instead of protecting our friendship... I ended up hurting it.<br><br>
+        I don't expect everything to become okay overnight.
+        I just hope that one day you'll be able to forgive me.
+        Thank you for every laugh, every memory, every late-night conversation, and every moment that made life brighter.<br><br>
+        No matter what happens... You'll always have a special place in my heart.<br><br>
+        — Panda 🤍
+      </p>
+      <button onclick="nextPage('two', 'three')">Memories →</button>
+    </div>
+  </section>
+  
+  <!-- Section 3: Memories -->
+  <section id="three" class="hidden">
+    <div class="card">
+      <h1>Things I'll Always Remember 🤍</h1>
+      <p class="memory-intro">Some memories don't need pictures. They live in our hearts.</p>
+      
+      <div class="memory-list">
+        <p>🌙 The nights we talked for hours and forgot about the time.</p>
+        <p>☁️ The random conversations that somehow became my favorite part of the day.</p>
+        <p>🤍 Every time you made me smile without even trying.</p>
+        <p>🌸 Every inside joke only we understood.</p>
+        <p>✨ Every moment you made me feel like I wasn't alone.</p>
+        <p>🕊️ Every memory I'll always be grateful for.</p>
+      </div>
+      
+      <button onclick="nextPage('three', 'four')">One Last Thing...</button>
+    </div>
+  </section>
+  
+  <!-- Section 4: Closure -->
+  <section id="four" class="hidden">
+    <div class="card">
+      <h1>Can We Start Again?</h1>
+      <p>
+        I'm not asking you to forget.<br><br>
+        I'm not asking you to pretend nothing happened.<br><br>
+        I'm simply asking for another chance.<br><br>
+        Take your time. I'll respect whatever you decide.<br><br>
+        I just wanted you to know... our friendship has always meant so much to me.<br><br>
+        Thank you for reading my heart.<br><br>
+        🤍
+      </p>
+      <h2>— Panda</h2>
+    </div>
+  </section>
+  
+  <footer>Made with love for my Janam 🤍</footer>
+  
+  <script>
+    function nextPage(current, next) {
+      const currentSection = document.getElementById(current);
+      const nextSection = document.getElementById(next);
+      
+      if (currentSection && nextSection) {
+        currentSection.classList.add('hidden');
+        nextSection.classList.remove('hidden');
+        
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      }
+    }
+  </script>
+  
+</body>
+</html>
