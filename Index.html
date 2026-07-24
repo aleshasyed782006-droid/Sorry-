@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A heartfelt apology letter">
+<meta name="theme-color" content="#02040d">
 <title>For My Janam 🤍</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
@@ -30,7 +32,7 @@ height:100%;
 left:0;
 top:0;
 background-image:radial-gradient(white 1px,transparent 1px);
-background-size:45px 45px;
+background-size:80px 80px;
 opacity:.35;
 animation:stars 120s linear infinite;
 z-index:-2;
@@ -59,7 +61,7 @@ display:flex;
 justify-content:center;
 align-items:center;
 flex-direction:column;
-padding:50px;
+padding:50px 20px;
 text-align:center;
 }
 
@@ -90,6 +92,11 @@ font-size:58px;
 margin-bottom:20px;
 }
 
+h2{
+font-family:'Cormorant Garamond',serif;
+font-size:32px;
+}
+
 p{
 line-height:2;
 font-size:18px;
@@ -101,6 +108,8 @@ padding:15px 45px;
 border:none;
 border-radius:40px;
 background:white;
+color:#02040d;
+font-weight:500;
 cursor:pointer;
 font-size:16px;
 transition:.4s;
@@ -109,6 +118,18 @@ transition:.4s;
 button:hover{
 transform:scale(1.08);
 box-shadow:0 0 25px white;
+}
+
+button:active{
+transform:scale(0.98);
+}
+
+.button-group{
+display:flex;
+gap:15px;
+justify-content:center;
+flex-wrap:wrap;
+margin-top:35px;
 }
 
 .hidden{
@@ -144,10 +165,66 @@ opacity:.8;
 footer{
 padding:30px;
 opacity:.6;
+font-size:14px;
 }
 
 audio{
 display:none;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+.moon{
+right:20px;
+top:40px;
+width:80px;
+height:80px;
+}
+
+h1{
+font-size:36px;
+}
+
+h2{
+font-size:24px;
+}
+
+p{
+font-size:16px;
+}
+
+section{
+padding:30px 15px;
+}
+
+.card{
+padding:25px;
+}
+
+button{
+padding:12px 35px;
+font-size:14px;
+}
+
+.button-group{
+gap:10px;
+}
+}
+
+@media (max-width: 480px) {
+h1{
+font-size:28px;
+}
+
+p{
+font-size:15px;
+}
+
+button{
+padding:10px 25px;
+font-size:13px;
+width:100%;
+}
 }
 
 </style>
@@ -159,7 +236,7 @@ display:none;
 <div class="stars"></div>
 <div class="moon"></div>
 
-<audio autoplay loop>
+<audio id="bgMusic" autoplay loop>
 <source src="piano.mp3" type="audio/mpeg">
 </audio>
 
@@ -237,15 +314,15 @@ You'll always have a special place in my heart.
 
 </p>
 
-<button onclick="nextPage('two','three')">
-
-Memories →
-
-</button>
+<div class="button-group">
+<button onclick="previousPage('two','one')">← Back</button>
+<button onclick="nextPage('two','three')">Memories →</button>
+</div>
 
 </div>
 
 </section>
+
 <section id="three" class="hidden">
 
 <div class="card">
@@ -273,20 +350,10 @@ They live in our hearts.
 
 </div>
 
-<button onclick="nextPage('three','four')">
-One Last Thing...
-</button>
-
+<div class="button-group">
+<button onclick="previousPage('three','two')">← Back</button>
+<button onclick="nextPage('three','four')">One Last Thing... →</button>
 </div>
-
-</section>
-
-</div>
-
-<br>
-
-<button onclick="nextPage('three','four')">
-</button>
 
 </div>
 
@@ -320,11 +387,14 @@ Thank you for reading my heart.
 
 </p>
 
-<h2 style="margin-top:35px;font-family:'Cormorant Garamond',serif;">
-
+<h2 style="margin-top:35px;">
 — Panda
-
 </h2>
+
+<div class="button-group">
+<button onclick="previousPage('four','three')">← Back</button>
+<button onclick="restart()">Start Over</button>
+</div>
 
 </div>
 
@@ -339,7 +409,6 @@ Made with love for my Janam 🤍
 <script>
 
 function nextPage(current,next){
-
 document.getElementById(current).style.display="none";
 document.getElementById(next).style.display="flex";
 
@@ -347,8 +416,33 @@ window.scrollTo({
 top:0,
 behavior:"smooth"
 });
-
 }
+
+function previousPage(current,previous){
+document.getElementById(current).style.display="none";
+document.getElementById(previous).style.display="flex";
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+}
+
+function restart(){
+document.getElementById('four').style.display="none";
+document.getElementById('one').style.display="flex";
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+}
+
+// Handle audio errors gracefully
+const bgMusic = document.getElementById('bgMusic');
+bgMusic.addEventListener('error', function(){
+console.warn('Background music failed to load. Make sure piano.mp3 is in the same directory as Index.html');
+});
 
 </script>
 
